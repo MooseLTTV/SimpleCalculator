@@ -9,29 +9,55 @@ namespace SimpleCalculator
             InitializeComponent();
         }
 
-        private void AddButton_Click(object? sender, EventArgs e) => Calculate(subtract: false);
+        private void AddButton_Click(object? sender, EventArgs e) => Calculate(Operation.Add);
 
-        private void SubtractButton_Click(object? sender, EventArgs e) => Calculate(subtract: true);
+        private void SubtractButton_Click(object? sender, EventArgs e) => Calculate(Operation.Subtract);
 
-        private void Calculate(bool subtract)
+        private void MultiplyButton_Click(object? sender, EventArgs e) => Calculate(Operation.Multiply);
+
+        private void DivideButton_Click(object? sender, EventArgs e) => Calculate(Operation.Divide);
+
+        private enum Operation
+        {
+            Add,
+            Subtract,
+            Multiply,
+            Divide
+        }
+
+        private void Calculate(Operation operation)
         {
             if (!decimal.TryParse(firstInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out var first))
             {
-                ShowError("Enter a valid number in the first field.");
+                ShowError("Invalid input: enter a valid number in the first field.");
                 firstInput.Focus();
                 return;
             }
 
             if (!decimal.TryParse(secondInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out var second))
             {
-                ShowError("Enter a valid number in the second field.");
+                ShowError("Invalid input: enter a valid number in the second field.");
+                secondInput.Focus();
+                return;
+            }
+
+            if (operation == Operation.Divide && second == decimal.Zero)
+            {
+                ShowError("Cannot divide by zero. Enter a number other than zero.");
                 secondInput.Focus();
                 return;
             }
 
             try
             {
-                var result = subtract ? first - second : first + second;
+                var result = operation switch
+                {
+                    Operation.Add => first + second,
+                    Operation.Subtract => first - second,
+                    Operation.Multiply => first * second,
+                    Operation.Divide => first / second,
+                    _ => throw new InvalidOperationException("Unknown operation.")
+                };
                 resultLabel.ForeColor = SystemColors.ControlText;
                 resultLabel.Text = $"Result: {result.ToString(CultureInfo.CurrentCulture)}";
             }

@@ -11,6 +11,8 @@
         private FlowLayoutPanel operationButtons;
         private Button addButton;
         private Button subtractButton;
+        private Button multiplyButton;
+        private Button divideButton;
         private Label resultLabel;
 
         protected override void Dispose(bool disposing)
@@ -34,6 +36,8 @@
             operationButtons = new FlowLayoutPanel();
             addButton = new Button();
             subtractButton = new Button();
+            multiplyButton = new Button();
+            divideButton = new Button();
             resultLabel = new Label();
             calculatorLayout.SuspendLayout();
             operationButtons.SuspendLayout();
@@ -107,6 +111,8 @@
             calculatorLayout.SetColumnSpan(operationButtons, 2);
             operationButtons.Controls.Add(addButton);
             operationButtons.Controls.Add(subtractButton);
+            operationButtons.Controls.Add(multiplyButton);
+            operationButtons.Controls.Add(divideButton);
             operationButtons.Dock = DockStyle.Fill;
             operationButtons.Location = new Point(15, 99);
             operationButtons.Name = "operationButtons";
@@ -119,22 +125,44 @@
             addButton.Anchor = AnchorStyles.None;
             addButton.Location = new Point(3, 3);
             addButton.Name = "addButton";
-            addButton.Size = new Size(100, 32);
+            addButton.Size = new Size(72, 32);
             addButton.TabIndex = 4;
-            addButton.Text = "Add";
+            addButton.Text = "+  Add";
             addButton.UseVisualStyleBackColor = true;
             addButton.Click += AddButton_Click;
             // 
             // subtractButton
             // 
             subtractButton.Anchor = AnchorStyles.None;
-            subtractButton.Location = new Point(109, 3);
+            subtractButton.Location = new Point(81, 3);
             subtractButton.Name = "subtractButton";
-            subtractButton.Size = new Size(100, 32);
+            subtractButton.Size = new Size(72, 32);
             subtractButton.TabIndex = 5;
-            subtractButton.Text = "Subtract";
+            subtractButton.Text = "−  Subtract";
             subtractButton.UseVisualStyleBackColor = true;
             subtractButton.Click += SubtractButton_Click;
+            // 
+            // multiplyButton
+            // 
+            multiplyButton.Anchor = AnchorStyles.None;
+            multiplyButton.Location = new Point(159, 3);
+            multiplyButton.Name = "multiplyButton";
+            multiplyButton.Size = new Size(72, 32);
+            multiplyButton.TabIndex = 6;
+            multiplyButton.Text = "×  Multiply";
+            multiplyButton.UseVisualStyleBackColor = true;
+            multiplyButton.Click += MultiplyButton_Click;
+            // 
+            // divideButton
+            // 
+            divideButton.Anchor = AnchorStyles.None;
+            divideButton.Location = new Point(237, 3);
+            divideButton.Name = "divideButton";
+            divideButton.Size = new Size(72, 32);
+            divideButton.TabIndex = 7;
+            divideButton.Text = "÷  Divide";
+            divideButton.UseVisualStyleBackColor = true;
+            divideButton.Click += DivideButton_Click;
             // 
             // resultLabel
             // 
